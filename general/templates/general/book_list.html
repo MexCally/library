@@ -1,0 +1,42 @@
+{% include "general/partials/header.html" %}
+
+<h1 class="mb-5 text-center text-primary">
+    <i class="bi bi-journal-bookmark-fill"></i> Library Collection
+</h1>
+
+<p class="lead text-center text-muted mb-5">
+    Explore our collection of books across different authors and genres.  
+    Click on any title to view more details and pricing.
+</p>
+
+<div class="row">
+    {% for book in books %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-book"></i> {{ book.title }}
+                </h5>
+                <p class="card-text"><i class="bi bi-person-fill"></i> {{ book.author }}</p>
+                <p class="card-text"><i class="bi bi-calendar-event"></i> {{ book.pub_date }}</p>
+                <p class="card-text text-success fw-bold">
+                    <i class="bi bi-currency-dollar"></i> ₦{{ book.price }}
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a href="{{ book.id }}/" class="btn btn-outline-primary w-100">
+                    <i class="bi bi-eye"></i> View Details
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center">
+        <p class="text-muted">
+            <i class="bi bi-exclamation-circle"></i> No books available yet.
+        </p>
+    </div>
+    {% endfor %}
+</div>
+
+{% include "general/partials/footer.html" %}
